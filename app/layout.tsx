@@ -8,6 +8,7 @@ import {
   mantineHtmlProps,
 } from "@mantine/core";
 import { theme } from "@/theme";
+import { MSWProvider } from "./mocks/MSWProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ColorSchemeScript forceColorScheme="light" />
       </head>
       <body className="min-h-full flex flex-col">
-        <MantineProvider theme={theme} forceColorScheme="light">
-          {children}
-        </MantineProvider>
+        <MSWProvider>
+          <MantineProvider theme={theme} forceColorScheme="light">
+            {children}
+          </MantineProvider>
+        </MSWProvider>
       </body>
     </html>
   );

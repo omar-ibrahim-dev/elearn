@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { QueryClient } from "@tanstack/react-query";
 import "@mantine/core/styles.layer.css";
-import {
-  ColorSchemeScript,
-  MantineProvider,
-  mantineHtmlProps,
-} from "@mantine/core";
-import { theme } from "@/theme";
-import { MSWProvider } from "./mocks/MSWProvider";
+import { mantineHtmlProps } from "@mantine/core";
+import { Providers } from "./Providers";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,6 +16,8 @@ export const metadata: Metadata = {
   description: "Learning courses platform for students and instructors.",
 };
 
+const queryClient = new QueryClient();
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -27,15 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} h-full antialiased`}
     >
-      <head>
-        <ColorSchemeScript forceColorScheme="light" />
-      </head>
+      <head></head>
       <body className="min-h-full flex flex-col">
-        <MSWProvider>
-          <MantineProvider theme={theme} forceColorScheme="light">
-            {children}
-          </MantineProvider>
-        </MSWProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

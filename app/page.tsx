@@ -1,11 +1,10 @@
-import Image from "next/image";
-import { Button } from "@mantine/core";
+import { Students } from "./components/Students";
 export const instant = false;
 
 export default function Home() {
   return (
-    <>
-      <Button variant="filled">Button</Button>
-    </>
+    <div>
+      <Students />
+    </div>
   );
 }

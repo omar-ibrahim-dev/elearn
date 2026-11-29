@@ -1,3 +1,3 @@
 import { studentsHandlers } from "./students";
-
-export const handlers = [...studentsHandlers];
+import { coursesHandlers } from "./courses";
+export const handlers = [...studentsHandlers, ...coursesHandlers];

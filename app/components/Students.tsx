@@ -2,7 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getStudents } from "../services/Students/students";
 
-export const Students = () => {
+export default function Students() {
   const { isError, isPending, error, data } = useQuery({
     queryKey: ["students"],
     queryFn: getStudents,
@@ -35,4 +35,4 @@ export const Students = () => {
       })}
     </>
   );
-};
+}

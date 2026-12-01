@@ -9,6 +9,16 @@ export interface Student {
   updatedAt: string;
 }
 
+export interface Instructor {
+  id: string;
+  name: string;
+  email: string;
+  bio: string;
+  courses: Pick<Course, "id" | "name">[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Course {
   name: string;
   id: string;

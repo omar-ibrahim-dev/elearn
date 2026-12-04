@@ -1,10 +1,10 @@
-import Instructors from "./components/Instructors";
+import Courses from "./components/Courses";
 export const instant = false;
 
 export default function Home() {
   return (
     <div>
-      <Instructors />
+      <Courses />
     </div>
   );
 }

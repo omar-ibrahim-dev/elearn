@@ -23,15 +23,24 @@ export default function Courses() {
               <p>Course: {course.name}</p>
               <p>description {course.description}</p>
               <p>category {course.category}</p>
-              <p>instructor {course.instructor}</p>
+              <p>instructor name {course.instructor.name}</p>
               <p>level {course.level}</p>
               <p>language {course.language}</p>
               <p>
-                lessons:{" "}
-                {course.lessons.map((l) => {
+                modules:{" "}
+                {course.modules.map((m) => {
                   return (
-                    <div key={l.id}>
-                      <p>{l.title}</p>
+                    <div key={m.id}>
+                      <p>Module Title{m.title}</p>
+                      <p>Module Title{m.title}</p>
+                      Videos:
+                      {m.videos.map((v) => {
+                        return (
+                          <div key={v.id}>
+                            <p>video title: {v.title}</p>
+                          </div>
+                        );
+                      })}
                     </div>
                   );
                 })}
@@ -40,7 +49,6 @@ export default function Courses() {
               <p>students {course.enrolledStudents}</p>
               <p>rating {course.rating} stars</p>
               <p>{course.isPaid && course.price}</p>
-              <p>sections {course.sections.map((sec)=><p>{sec}</p>)}</p>
             </div>
           </>
         );

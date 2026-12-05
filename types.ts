@@ -1,59 +1,63 @@
+export type Id = string
 export interface Student {
-  id: string;
+  id: Id;
   fname: string;
   lname: string;
   username: string;
   phone?: string;
-  courses: Pick<Course, "id" | "name">[];
   createdAt: string;
   updatedAt: string;
 }
 
 export interface Instructor {
-  id: string;
+  id: Id;
   name: string;
   email: string;
   bio: string;
-  courses: Pick<Course, "id" | "name">[];
   createdAt: string;
   updatedAt: string;
 }
 
 export interface Course {
-  name: string;
-  id: string;
-  videoUrl: string;
+  title: string;
+  id: Id;
   description?: string;
   category: CourseCategory;
-  instructor: Pick<Instructor, "id" | "name">;
+  instructorId: Id;
   level: CourseLevel;
   language: string;
-  modules: Module[];
-  duration: number;
-  enrolledStudents: number;
-  rating: number;
   isPaid: boolean;
   price?: number;
   createdAt: string;
   updatedAt: string;
 }
 
+export interface Enrollment {
+  id: Id;
+  studentId: Id;
+  courseId: Id;
+  completedVideosIds: Id[]; //for calculating the progress
+  lastWatchedVideoId?: Id; //for continue learning in the future 
+  enrolledAt: string; // for storing my courses bt date
+}
+
 export interface Video {
-  id: string;
+  id: Id;
+  moduleId: Id;
   title: string;
   description?: string;
   videoUrl: string;
-  duration: number;
+  duration: number; // seconds. Then will be calculated as a full course duration
   order: number; // order is used to determine the order or the video inside the module
   isPreview: boolean;
 }
 
 export interface Module {
-  id: string;
+  id: Id;
+  courseId: Id;
   title: string;
   description?: string;
   order: number; // order is used to determine the order or the module inside the course
-  videos: Video[];
 }
 
 export type CourseCategory =

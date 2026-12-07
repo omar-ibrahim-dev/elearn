@@ -25,15 +25,27 @@ export interface Course {
   category: CourseCategory;
   instructorId: Id;
   level: CourseLevel;
+  rating: number; //0 to 5 dummy
   language: string;
   isPaid: boolean;
   price?: number;
   createdAt: string;
   updatedAt: string;
 }
-
+// Joining the course and instructors
 export interface CourseWithInstructor extends Course {
   instructor: Pick<Instructor, "id" | "name">;
+  thumbnail: string | null;
+}
+
+export interface ModuleWithVideos extends Module {
+  videos: Video[];
+}
+
+export interface CourseDetail extends CourseWithInstructor {
+  modules: ModuleWithVideos[];
+  totalDuration: number;
+  lessonCount: number;
 }
 
 export interface Enrollment {
@@ -50,7 +62,7 @@ export interface Video {
   moduleId: Id;
   title: string;
   description?: string;
-  videoUrl: string;
+  youtubeId: string;
   duration: number; // seconds. Then will be calculated as a full course duration
   order: number; // order is used to determine the order or the video inside the module
   isPreview: boolean;

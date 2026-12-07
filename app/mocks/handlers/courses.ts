@@ -3,31 +3,17 @@ import {
   Course,
   CourseCategory,
   CourseLevel,
-  CourseWithInstructor,
   Id,
 } from "@/types";
+
 import { db, save } from "../db";
+import { toCourseCard } from "../helpers/courses";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-//Joining course with its instructor
-function withInstructor(course: Course): CourseWithInstructor {
-  //looking if there is an instructor matching with the id in the courses data "instructorId"
-  const instructor = db.instructors.find((i) => i.id === course.instructorId);
-  if (!instructor) {
-    throw new Error(
-      `Instructor ${course.instructorId} not found for course ${course.id}`,
-    );
-  }
-  return {
-    ...course,
-    instructor: { id: instructor.id, name: instructor.name },
-  };
-}
 
 export const coursesHandlers = [
   http.get(`${BASE_URL}/courses`, () => {
-    return HttpResponse.json(db.courses.map(withInstructor));
+    return HttpResponse.json(db.courses.map(toCourseCard));
   }),
-
   http.get(`${BASE_URL}/courses/:id`, ({ params }) => {
     const course = db.courses.find((item) => item.id === params.id);
     if (!course) {
@@ -36,9 +22,8 @@ export const coursesHandlers = [
         { status: 404 },
       );
     }
-    return HttpResponse.json(withInstructor(course));
+    return HttpResponse.json(toCourseCard(course));
   }),
-
   http.post(`${BASE_URL}/courses`, async ({ request }) => {
     const body = (await request.json()) as {
       title: string;
@@ -46,6 +31,7 @@ export const coursesHandlers = [
       category: CourseCategory;
       instructorId: Id;
       level: CourseLevel;
+      rating: number;
       language: string;
       isPaid: boolean;
       price?: number;
@@ -65,6 +51,7 @@ export const coursesHandlers = [
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
+    db.courses.push(newCourse);
     save();
     return HttpResponse.json(newCourse, { status: 201 });
   }),

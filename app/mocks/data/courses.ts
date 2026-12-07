@@ -8,12 +8,12 @@ export const courses: Course[] = [
     category: "web-development",
     instructorId: "INS001",
     level: "beginner",
+    rating: 2,
     language: "Arabic",
     isPaid: true,
     price: 200,
     createdAt: "2026-11-20",
     updatedAt: "2026-11-20",
-    
   },
   {
     id: "CR2",
@@ -22,10 +22,10 @@ export const courses: Course[] = [
     category: "web-development",
     instructorId: "INS002",
     level: "advanced",
+    rating: 3,
     language: "Arabic",
     isPaid: false,
     createdAt: "2026-11-20",
     updatedAt: "2026-11-20",
   },
-  
 ];

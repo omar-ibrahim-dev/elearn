@@ -22,7 +22,7 @@ export default function Courses() {
             <p>Course: {course.title}</p>
             <p>description {course.description}</p>
             <p>category {course.category}</p>
-            <p>instructor id {course.instructorId}</p>
+            <p>instructor: {course.instructor.name}</p>
             <p>level {course.level}</p>
             <p>language {course.language}</p>
             <p>{course.isPaid && `Price: ${course.price}`}</p>

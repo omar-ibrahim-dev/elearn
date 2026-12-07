@@ -32,6 +32,10 @@ export interface Course {
   updatedAt: string;
 }
 
+export interface CourseWithInstructor extends Course {
+  instructor: Pick<Instructor, "id" | "name">;
+}
+
 export interface Enrollment {
   id: Id;
   studentId: Id;

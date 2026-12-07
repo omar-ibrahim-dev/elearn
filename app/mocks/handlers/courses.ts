@@ -1,11 +1,31 @@
 import { http, HttpResponse } from "msw";
-import { Course, CourseCategory, CourseLevel, Id } from "@/types";
+import {
+  Course,
+  CourseCategory,
+  CourseLevel,
+  CourseWithInstructor,
+  Id,
+} from "@/types";
 import { db, save } from "../db";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+//Joining course with its instructor
+function withInstructor(course: Course): CourseWithInstructor {
+  //looking if there is an instructor matching with the id in the courses data "instructorId"
+  const instructor = db.instructors.find((i) => i.id === course.instructorId);
+  if (!instructor) {
+    throw new Error(
+      `Instructor ${course.instructorId} not found for course ${course.id}`,
+    );
+  }
+  return {
+    ...course,
+    instructor: { id: instructor.id, name: instructor.name },
+  };
+}
 
 export const coursesHandlers = [
   http.get(`${BASE_URL}/courses`, () => {
-    return HttpResponse.json(db.courses);
+    return HttpResponse.json(db.courses.map(withInstructor));
   }),
 
   http.get(`${BASE_URL}/courses/:id`, ({ params }) => {
@@ -16,7 +36,7 @@ export const coursesHandlers = [
         { status: 404 },
       );
     }
-    return HttpResponse.json(course);
+    return HttpResponse.json(withInstructor(course));
   }),
 
   http.post(`${BASE_URL}/courses`, async ({ request }) => {

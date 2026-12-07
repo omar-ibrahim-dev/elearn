@@ -21,12 +21,6 @@ export default function Students() {
             <p>Student first name: {student.fname}</p>
             <p>Student last name: {student.lname}</p>
             <p>Student phone: {student.phone}</p>
-            <p>
-              Student Courses
-              {student.courses.map((course) => (
-                <span key={course.id}>{course.name}</span>
-              ))}
-            </p>
             <p>Student username: {student.username}</p>
             <p>Student id: {student.id}</p>
             <p>created at: {student.createdAt}</p>

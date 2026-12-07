@@ -1,22 +1,51 @@
 import { http, HttpResponse } from "msw";
-import { courses } from "../data/courses";
+import { Course, CourseCategory, CourseLevel, Id } from "@/types";
+import { db, save } from "../db";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const coursesHandlers = [
   http.get(`${BASE_URL}/courses`, () => {
-    return HttpResponse.json(courses);
+    return HttpResponse.json(db.courses);
   }),
 
   http.get(`${BASE_URL}/courses/:id`, ({ params }) => {
-    const course = courses.find((item) => item.id === params.id);
-
+    const course = db.courses.find((item) => item.id === params.id);
     if (!course) {
       return HttpResponse.json(
         { message: "Course not found" },
         { status: 404 },
       );
     }
-
     return HttpResponse.json(course);
+  }),
+
+  http.post(`${BASE_URL}/courses`, async ({ request }) => {
+    const body = (await request.json()) as {
+      title: string;
+      description?: string;
+      category: CourseCategory;
+      instructorId: Id;
+      level: CourseLevel;
+      language: string;
+      isPaid: boolean;
+      price?: number;
+    };
+
+    const instructor = db.instructors.find((i) => i.id === body.instructorId);
+
+    if (!instructor) {
+      return HttpResponse.json(
+        { message: "No instructor with this id exists" },
+        { status: 400 },
+      );
+    }
+    const newCourse: Course = {
+      ...body,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    save();
+    return HttpResponse.json(newCourse, { status: 201 });
   }),
 ];

@@ -18,39 +18,15 @@ export default function Courses() {
     <>
       {data.map((course) => {
         return (
-          <>
-            <div key={course.id}>
-              <p>Course: {course.name}</p>
-              <p>description {course.description}</p>
-              <p>category {course.category}</p>
-              <p>instructor name {course.instructor.name}</p>
-              <p>level {course.level}</p>
-              <p>language {course.language}</p>
-              <p>
-                modules:{" "}
-                {course.modules.map((m) => {
-                  return (
-                    <div key={m.id}>
-                      <p>Module Title{m.title}</p>
-                      <p>Module Title{m.title}</p>
-                      Videos:
-                      {m.videos.map((v) => {
-                        return (
-                          <div key={v.id}>
-                            <p>video title: {v.title}</p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
-              </p>
-              <p>duration {course.duration}</p>
-              <p>students {course.enrolledStudents}</p>
-              <p>rating {course.rating} stars</p>
-              <p>{course.isPaid && course.price}</p>
-            </div>
-          </>
+          <div key={course.id}>
+            <p>Course: {course.title}</p>
+            <p>description {course.description}</p>
+            <p>category {course.category}</p>
+            <p>instructor id {course.instructorId}</p>
+            <p>level {course.level}</p>
+            <p>language {course.language}</p>
+            <p>{course.isPaid && `Price: ${course.price}`}</p>
+          </div>
         );
       })}
     </>

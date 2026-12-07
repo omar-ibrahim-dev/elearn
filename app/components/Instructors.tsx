@@ -21,12 +21,6 @@ export default function Instructors() {
             <p>instructor name: {instructor.name}</p>
             <p>instructor email: {instructor.email}</p>
             <p>instructor bio: {instructor.bio}</p>
-            <p>
-              Instructor Courses
-              {instructor.courses.map((course) => (
-                <span key={course.id}>{course.name}</span>
-              ))}
-            </p>
             <p>created at: {instructor.createdAt}</p>
           </div>
         );

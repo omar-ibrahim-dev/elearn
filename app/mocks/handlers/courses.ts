@@ -1,17 +1,13 @@
 import { http, HttpResponse } from "msw";
-import {
-  Course,
-  CourseCategory,
-  CourseLevel,
-  Id,
-} from "@/types";
+import { Course, CourseCategory, CourseLevel, Id } from "@/types";
 
 import { db, save } from "../db";
-import { toCourseCard } from "../helpers/courses";
+import { toCourseCard, toCourseDetail } from "../helpers/courses";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const coursesHandlers = [
   http.get(`${BASE_URL}/courses`, () => {
+    //returns all courses, so no need for a specific course with its modules and videos
     return HttpResponse.json(db.courses.map(toCourseCard));
   }),
   http.get(`${BASE_URL}/courses/:id`, ({ params }) => {
@@ -22,7 +18,7 @@ export const coursesHandlers = [
         { status: 404 },
       );
     }
-    return HttpResponse.json(toCourseCard(course));
+    return HttpResponse.json(toCourseDetail(course));
   }),
   http.post(`${BASE_URL}/courses`, async ({ request }) => {
     const body = (await request.json()) as {

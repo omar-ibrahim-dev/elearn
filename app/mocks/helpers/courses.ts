@@ -4,6 +4,7 @@ import {
   Id,
   Video,
   ModuleWithVideos,
+  CourseDetail,
 } from "@/types";
 import { db } from "../db";
 //Joining course with its instructor
@@ -49,4 +50,14 @@ export function getCourseVideos(courseId: Id): Video[] {
 
 function thumbnailUrl(youtubeId: string) {
   return `https://img.youtube.com/vi/${youtubeId}/mqdefault.jpg`;
+}
+
+export function toCourseDetail(course: Course): CourseDetail {
+  const videos = getCourseVideos(course.id);
+  return {
+    ...toCourseCard(course),
+    modules: getCourseModules(course.id),
+    totalDuration: db.videos.reduce((total, v) => total + v.duration, 0), // duration in seconds
+    lessonCount: videos.length,
+  };
 }

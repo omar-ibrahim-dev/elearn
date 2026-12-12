@@ -1,4 +1,4 @@
-export type Id = string
+export type Id = string;
 export interface Student {
   id: Id;
   fname: string;
@@ -52,8 +52,8 @@ export interface Enrollment {
   id: Id;
   studentId: Id;
   courseId: Id;
-  completedVideosIds: Id[]; //for calculating the progress
-  lastWatchedVideoId?: Id; //for continue learning in the future 
+  completedVideoIds: Id[]; //for calculating the progress
+  lastWatchedVideoId?: Id; //for continue learning in the future
   enrolledAt: string; // for storing my courses bt date
 }
 
